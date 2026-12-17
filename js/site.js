@@ -1,0 +1,399 @@
+/* ==========================================================================
+   regby.org — site behaviour (vanilla JS, no dependencies)
+   1. Mobile menu
+   2. Hero video (muted autoplay, respects reduced motion)
+   3. "A protocol, not a platform." reveal on scroll
+   4. Step-by-step walkthrough
+   5. Live demo (runs entirely in the page; no network)
+   6. Code lifecycle slider
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const prefersReducedMotion = () => !!(reduceMotionQuery && reduceMotionQuery.matches);
+
+  const copyToClipboard = (text) => {
+    try {
+      const p = navigator.clipboard && navigator.clipboard.writeText(text);
+      if (p && p.catch) p.catch(() => {});
+    } catch (err) { /* clipboard blocked: ignore */ }
+  };
+
+  /* ------------------------------------------------------------------ 1 */
+  function initMenu() {
+    const btn = document.querySelector('[data-menu-btn]');
+    const menu = document.querySelector('[data-menu]');
+    if (!btn || !menu) return;
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+
+  /* ------------------------------------------------------------------ 2 */
+  function initVideo() {
+    const video = document.querySelector('[data-video]');
+    if (!video) return;
+    video.muted = true; // autoplay is only allowed when muted
+    const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    if (!prefersReducedMotion()) play();
+    if (reduceMotionQuery) {
+      reduceMotionQuery.addEventListener('change', (e) => { if (e.matches) video.pause(); else play(); });
+    }
+  }
+
+  /* ------------------------------------------------------------------ 3 */
+  function initStatement() {
+    const el = document.querySelector('[data-stmt]');
+    if (!el || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+    el.classList.add('is-armed');
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        el.classList.add('is-visible');
+        io.disconnect();
+      }
+    }, { threshold: 0.35 });
+    io.observe(el);
+  }
+
+  /* ------------------------------------------------------------------ 4 */
+  function initWalkthrough() {
+    const root = document.querySelector('[data-walkthrough]');
+    if (!root) return;
+    const q = (s) => root.querySelector(s);
+
+    const SCREEN = (name) => `assets/screens/${name}.webp`;
+    const ALT = {
+      'merchant-compose': 'writing the text to share', 'merchant-waiting': 'waiting for a code',
+      'merchant-code058': 'showing code 65 33 47 92, 58 seconds left', 'merchant-code046': 'showing code 65 33 47 92, 46 seconds left',
+      'merchant-code041': 'showing code 65 33 47 92, 41 seconds left', 'merchant-code040': 'showing code 65 33 47 92, 40 seconds left',
+      'merchant-redeemed': 'redeemed by npub1…9x7a', 'merchant-confirmed': 'payment confirmed',
+      'customer-empty': 'empty code boxes', 'customer-typing': 'typing the code', 'customer-redeeming': 'redeeming the code',
+      'customer-content': 'showing the merchant’s text', 'customer-paid': 'payment sent'
+    };
+    const ICON = {
+      merchant: 'M2 7h20 M4 7l2-5h12l2 5 M4 11v9h16v-9 M9 20v-5h6v5',
+      broker: 'M4 3h16v8H4Z M4 13h16v8H4Z M7 7h.01 M7 17h.01',
+      customer: 'M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z M20 21a8 8 0 0 0-16 0'
+    };
+    const NAME = { merchant: 'Merchant', broker: 'Broker', customer: 'Customer' };
+    const who = (role) => `<span class="who-icon who-icon--${role}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${ICON[role]}"/></svg></span>${NAME[role]}`;
+
+    const TEXT = 'defito://base/0x075e…&amount=EURC:1.00&order_id=9f2c…&valid_until=1750580100';
+    const CONFIRM = 'defifrom://base/0x075e…&amount=EURC:1.00&tx=0xb9f9…';
+    const CODE = '65334792', NPUB_M = 'npub1…4k2q', NPUB_C = 'npub1…9x7a';
+    const row = (k, label, v) => ({ k, label, v });
+    const out = (to, from) => [row('p', 'To', to), row('expiration', 'Deleted after', '72 hours'), row('client', 'Sent from', from)];
+
+    const STEPS = [
+      { short: 'Overview', badge: '·', kicker: 'Start here', title: 'Three parties, one short code',
+        body: 'A merchant has some text to hand over, usually a payment request. A customer needs it. Instead of scanning a QR code, the customer types eight digits, and a broker swaps them for the text.',
+        screens: ['merchant-compose', 'customer-empty'] },
+      { short: 'Ask for a code', badge: '1', from: 'merchant', to: 'broker', label: 'request_regby_code',
+        kicker: 'Event 1 · through the broker', title: 'The merchant asks for a code',
+        body: 'The merchant’s app seals the text so only the broker can open it, wraps it again (NIP-17) and sends it as a Nostr direct message.',
+        outside: out('Broker', 'regby-web'), inside: [row('p', 'To', 'Broker'), row('i', 'Intent', 'request_regby_code'), row('content', 'Text', TEXT)],
+        note: 'The web app takes up to 1,000 characters, so the largest reply still fits the relays once encrypted. Older NIP-04 clients still work; their labels sit on the outside.',
+        screens: ['merchant-waiting', 'customer-empty'] },
+      { short: 'Code comes back', badge: '2', from: 'broker', to: 'merchant', label: 'regby_code',
+        kicker: 'Event 2 · through the broker', title: 'The broker sends back eight digits',
+        body: 'The broker stores the text and replies with a fresh code. The code works once, within one minute of the merchant’s request.',
+        outside: out('Merchant', 'regby-middleware'), inside: [row('p', 'To', 'Merchant'), row('e', 'Answers', 'event 1'), row('i', 'Intent', 'regby_code'), row('regby_code', 'Code', CODE), row('content', 'Text', TEXT)],
+        note: 'The reply carries the text back; the code travels only in its tag. If no code is free, the broker answers regby_code_busy instead.',
+        screens: ['merchant-code058', 'customer-empty'] },
+      { short: 'Show the code', badge: '↔', from: 'merchant', to: 'customer', label: '65 33 47 92 · shown, not sent',
+        kicker: 'Hand-off · no network', title: 'The code moves person to person',
+        body: 'The merchant shows the four coloured pairs, or reads them out. The customer types them into boxes with the same colours. Nothing is sent over the internet here: this is the step a QR code does with a camera.',
+        handoff: true, screens: ['merchant-code046', 'customer-typing'] },
+      { short: 'Redeem', badge: '3', from: 'customer', to: 'broker', label: 'request_regby_content',
+        kicker: 'Event 3 · through the broker', title: 'The customer redeems the code',
+        body: 'Typing the eighth digit redeems the code: there’s no submit button. The customer’s app sends the code to the broker, sealed and wrapped the same way.',
+        outside: out('Broker', 'regby-web'), inside: [row('p', 'To', 'Broker'), row('i', 'Intent', 'request_regby_content'), row('regby_code', 'Code', CODE), row('content', 'Text', '(empty: the code travels in its tag)')],
+        screens: ['merchant-code041', 'customer-redeeming'] },
+      { short: 'Text delivered', badge: '4', from: 'broker', to: 'customer', label: 'regby_content',
+        kicker: 'Event 4 · through the broker', title: 'The customer gets the text',
+        body: 'The broker uses the code up before it answers. The customer receives the merchant’s text exactly as sent, plus the merchant’s public key. The app shows it as plain text only, and checks it before anything is paid.',
+        outside: out('Customer', 'regby-middleware'), inside: [row('p', 'To', 'Customer'), row('e', 'Answers', 'event 3'), row('i', 'Intent', 'regby_content'), row('regby_code', 'Code', CODE), row('from', 'Merchant', NPUB_M), row('content', 'Text', TEXT)],
+        screens: ['merchant-code040', 'customer-content'] },
+      { short: 'Merchant told', badge: '5', from: 'broker', to: 'merchant', label: 'regby_content_delivered',
+        kicker: 'Event 5 · through the broker', title: 'The merchant learns who redeemed it',
+        body: 'The broker tells the merchant which customer took the code, and echoes the text so the app can check nothing changed. Both sides now know each other’s public key, and the broker’s job is done.',
+        outside: out('Merchant', 'regby-middleware'), inside: [row('p', 'To', 'Merchant'), row('e', 'Answers', 'event 1'), row('i', 'Intent', 'regby_content_delivered'), row('regby_code', 'Code', CODE), row('to', 'Customer', NPUB_C), row('content', 'Text', TEXT)],
+        note: 'If anyone else types the code within its minute, they get regby_code_already_redeemed and the merchant gets a regby_conflict warning. The exchange then starts over with a new code.',
+        screens: ['merchant-redeemed', 'customer-content'] },
+      { short: 'Talk directly', badge: '6', from: 'customer', to: 'merchant', label: 'payment confirmation · regby_code',
+        kicker: 'Event 6 · optional, direct', title: 'They message each other directly',
+        body: 'After paying, the customer’s wallet messages the merchant directly; the broker never sees it. The code inside lets the merchant match the message to this exchange, so it lands in the inbox instead of a requests folder.',
+        outside: out('Merchant', 'the customer’s wallet'), inside: [row('p', 'To', 'Merchant'), row('regby_code', 'Code', CODE), row('content', 'Text', CONFIRM)],
+        note: 'No intent tag: this message isn’t for the broker. It always travels as NIP-17. These last two screens are sketches in the app’s style; regby-web itself ends at step 5.',
+        screens: ['merchant-confirmed', 'customer-paid'] }
+    ];
+    const LAST = STEPS.length - 1;
+
+    // Build the step pills
+    const stepsEl = q('[data-wt-steps]');
+    stepsEl.innerHTML = STEPS.map((s, i) =>
+      `<li><button type="button" class="wt-pill" data-step="${i}"><span class="wt-badge" aria-hidden="true">${s.badge}</span>${s.short}</button></li>`).join('');
+    const pills = [...stepsEl.querySelectorAll('.wt-pill')];
+
+    const el = {
+      m: q('[data-wt-m]'), c: q('[data-wt-c]'), kicker: q('[data-wt-kicker]'), title: q('[data-wt-title]'),
+      route: q('[data-wt-route]'), from: q('[data-wt-from]'), to: q('[data-wt-to]'), label: q('[data-wt-label]'),
+      body: q('[data-wt-body]'), legend: q('[data-wt-legend]'), handoff: q('[data-wt-handoff]'),
+      inside: q('[data-wt-inside]'), toggle: q('[data-wt-toggle]'), insideBody: q('[data-wt-inside-body]'),
+      outside: q('[data-wt-outside]'), inn: q('[data-wt-in]'), sealed: q('[data-wt-sealed]'), note: q('[data-wt-note]'),
+      prev: q('[data-wt-prev]'), next: q('[data-wt-next]'), play: q('[data-wt-play]'), playLabel: q('[data-wt-play-label]'), count: q('[data-wt-count]')
+    };
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const tagRows = (rows) => rows.map((r) => `<div><dt><code>${esc(r.k)}</code>${esc(r.label)}</dt><dd>${esc(r.v)}</dd></div>`).join('');
+
+    let current = 0;
+    let timer = null;
+
+    function setInside(open) {
+      el.toggle.setAttribute('aria-expanded', String(open));
+      el.insideBody.hidden = !open;
+    }
+
+    function render() {
+      const s = STEPS[current];
+      pills.forEach((p, i) => {
+        p.classList.toggle('is-current', i === current);
+        p.classList.toggle('is-done', i < current);
+        p.querySelector('.wt-badge').textContent = i < current ? '✓' : STEPS[i].badge;
+        if (i === current) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current');
+      });
+      el.m.src = SCREEN(s.screens[0]); el.m.alt = 'Merchant’s screen: ' + ALT[s.screens[0]];
+      el.c.src = SCREEN(s.screens[1]); el.c.alt = 'Customer’s screen: ' + ALT[s.screens[1]];
+      el.kicker.textContent = s.kicker;
+      el.title.textContent = s.title;
+      el.body.textContent = s.body;
+      el.route.hidden = !s.from;
+      if (s.from) { el.from.innerHTML = who(s.from); el.to.innerHTML = who(s.to); el.label.textContent = s.label; }
+      el.legend.hidden = current !== 0;
+      el.handoff.hidden = !s.handoff;
+      el.inside.hidden = !s.inside;
+      setInside(false);
+      if (s.inside) {
+        el.outside.innerHTML = tagRows(s.outside);
+        el.inn.innerHTML = tagRows(s.inside);
+        el.sealed.textContent = 'Sealed inside: only ' + (s.to === 'broker' ? 'the broker' : 'the ' + s.to) + ' can open it';
+        el.note.hidden = !s.note;
+        el.note.textContent = s.note || '';
+      }
+      el.prev.disabled = current === 0;
+      el.next.disabled = current === LAST;
+      el.count.textContent = (current + 1) + ' of ' + STEPS.length;
+      const playing = !!timer;
+      el.play.classList.toggle('is-playing', playing);
+      el.playLabel.textContent = playing ? 'Pause' : (current === LAST ? 'Replay' : 'Play');
+    }
+
+    function stop() { clearInterval(timer); timer = null; }
+    function go(i) { stop(); current = Math.max(0, Math.min(LAST, i)); render(); }
+    function togglePlay() {
+      if (timer) { stop(); render(); return; }
+      if (current === LAST) current = 0;
+      timer = setInterval(() => {
+        current += 1;
+        if (current >= LAST) { current = LAST; stop(); }
+        render();
+      }, 4500);
+      render();
+    }
+
+    stepsEl.addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) go(Number(b.dataset.step)); });
+    el.prev.addEventListener('click', () => go(current - 1));
+    el.next.addEventListener('click', () => go(current + 1));
+    el.play.addEventListener('click', togglePlay);
+    el.toggle.addEventListener('click', () => setInside(el.toggle.getAttribute('aria-expanded') !== 'true'));
+
+    // Preload every screen so stepping never flashes an empty phone
+    window.addEventListener('load', () => {
+      STEPS.forEach((s) => s.screens.forEach((n) => { const img = new Image(); img.src = SCREEN(n); }));
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------------ 5 */
+  function initDemo() {
+    const root = document.querySelector('[data-demo]');
+    if (!root) return;
+    const q = (s) => root.querySelector(s);
+    const qa = (s) => [...root.querySelectorAll(s)];
+
+    const TEXT = 'defito://base/0x075e…&amount=EURC:1.00&order_id=9f2c…&valid_until=1750580100';
+    const FAIL = { notfound: 'Code not found', expired: 'Code expired', used: 'Error encountered' };
+    const digits = qa('[data-digit]');
+    const inputs = qa('[data-input]');
+    const shownDigits = qa('[data-shown-digit]');
+    const pairsEl = q('[data-pairs]');
+    const el = {
+      redeemed: q('[data-m-redeemed]'), expired: q('[data-m-expired]'), live: q('[data-m-live]'), timer: q('[data-timer]'),
+      idle: q('[data-c-idle]'), busy: q('[data-c-busy]'), fail: q('[data-c-fail]'), failTitle: q('[data-fail-title]'),
+      content: q('[data-c-content]'), text: q('[data-c-text]'), copyLabel: q('[data-copy-label]'),
+      inputsRow: q('[data-inputs]'), shownRow: q('[data-shown]'), paste: q('[data-paste]'), clear: q('[data-clear]')
+    };
+    el.text.textContent = TEXT;
+
+    const s = { code: '', expiresAt: 0, redeemed: false, phase: 'idle', fail: '' };
+    let wait = null, copyT = null;
+
+    function newCode() {
+      let c = '';
+      for (let i = 0; i < 8; i++) c += Math.floor(Math.random() * 10);
+      s.code = c; s.expiresAt = Date.now() + 60000; s.redeemed = false;
+      resetCustomer();
+    }
+    function resetCustomer() {
+      clearTimeout(wait);
+      s.phase = 'idle'; s.fail = '';
+      inputs.forEach((i) => { i.value = ''; });
+      render();
+    }
+    function redeem(c) {
+      s.phase = 'busy';
+      inputs.forEach((inp, i) => { inp.value = c.slice(i * 2, i * 2 + 2); });
+      render();
+      clearTimeout(wait);
+      wait = setTimeout(() => {
+        if (c !== s.code) fail('notfound');
+        else if (Date.now() >= s.expiresAt) fail('expired');
+        else if (s.redeemed) fail('used');
+        else { s.redeemed = true; s.phase = 'shown'; shownDigits.forEach((d, i) => { d.textContent = c.slice(i * 2, i * 2 + 2); }); render(); }
+      }, prefersReducedMotion() ? 0 : 700);
+    }
+    function fail(kind) {
+      s.phase = 'fail'; s.fail = kind;
+      inputs.forEach((i) => { i.value = ''; });
+      render();
+    }
+
+    function render() {
+      const left = s.code ? Math.max(0, Math.ceil((s.expiresAt - Date.now()) / 1000)) : 60;
+      const expired = !!s.code && left === 0 && !s.redeemed;
+      el.redeemed.hidden = !s.redeemed;
+      el.expired.hidden = !expired;
+      el.live.hidden = s.redeemed || expired;
+      el.timer.textContent = 'Expires in ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+      digits.forEach((d, i) => { d.textContent = expired ? '' : s.code.slice(i * 2, i * 2 + 2); });
+      pairsEl.setAttribute('aria-label', 'ReGBY code ' + s.code.replace(/(\d\d)(?=\d)/g, '$1 '));
+
+      el.idle.hidden = s.phase !== 'idle';
+      el.busy.hidden = s.phase !== 'busy';
+      el.fail.hidden = s.phase !== 'fail';
+      el.failTitle.textContent = FAIL[s.fail] || '';
+      el.content.hidden = s.phase !== 'shown';
+      el.inputsRow.hidden = s.phase === 'shown';
+      el.shownRow.hidden = s.phase !== 'shown';
+      el.paste.hidden = s.phase === 'shown';
+      el.clear.hidden = s.phase !== 'shown';
+      el.paste.disabled = s.phase === 'busy';
+      inputs.forEach((i) => { i.disabled = s.phase === 'busy'; });
+    }
+
+    inputs.forEach((inp, i) => {
+      inp.addEventListener('input', () => {
+        inp.value = inp.value.replace(/\D/g, '').slice(0, 2);
+        if (s.phase === 'fail') { s.phase = 'idle'; render(); }
+        if (inp.value.length === 2 && i < inputs.length - 1) inputs[i + 1].focus();
+        const all = inputs.map((x) => x.value).join('');
+        if (all.length === 8) redeem(all);
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !inp.value && i > 0) inputs[i - 1].focus();
+      });
+      inp.addEventListener('paste', (e) => {
+        const d = ((e.clipboardData && e.clipboardData.getData('text')) || '').replace(/\D/g, '');
+        if (!d) return;
+        e.preventDefault();
+        if (d.length >= 8) redeem(d.slice(0, 8));
+        else { inp.value = d.slice(0, 2); inp.dispatchEvent(new Event('input')); }
+      });
+    });
+
+    // "Paste code" stands in for the clipboard: it pastes the merchant's code
+    el.paste.addEventListener('click', () => { if (s.phase !== 'busy') redeem(s.code); });
+    el.clear.addEventListener('click', resetCustomer);
+    qa('[data-new-code]').forEach((b) => b.addEventListener('click', newCode));
+    q('[data-copy-code]').addEventListener('click', () => copyToClipboard(s.code));
+    q('[data-copy-npub]').addEventListener('click', () => copyToClipboard('npub1…4k2q'));
+    q('[data-copy-text]').addEventListener('click', () => {
+      copyToClipboard(TEXT);
+      el.copyLabel.textContent = 'Copied';
+      clearTimeout(copyT);
+      copyT = setTimeout(() => { el.copyLabel.textContent = 'Copy Content'; }, 1500);
+    });
+
+    newCode();
+    setInterval(render, 500);
+  }
+
+  /* ------------------------------------------------------------------ 6 */
+  function initLifecycle() {
+    const root = document.querySelector('[data-lifecycle]');
+    if (!root) return;
+    const q = (s) => root.querySelector(s);
+    const range = q('[data-life-range]');
+    const used = q('[data-life-used]');
+    const usedLabel = q('[data-life-used-label]');
+    const zones = [...root.querySelectorAll('[data-zone]')];
+    const legend = [...root.querySelectorAll('[data-legend]')];
+    const COLORS = ['#2ca05e', '#e8b62c', '#e04b47', '#3364af'];
+    const H = 3600;
+
+    // The slider is not to scale: each zone gets its own share of the track
+    const ageFromSlider = (p) =>
+      p < 250 ? (p / 250) * 60
+      : p < 500 ? 60 + ((p - 250) / 250) * (H - 60)
+      : p < 850 ? H + ((p - 500) / 350) * (71 * H)
+      : 72 * H + ((p - 850) / 150) * 24 * H;
+    const fmt = (s) => {
+      if (s < 60) return Math.round(s) + ' s';
+      if (s < H) return Math.round(s / 60) + ' min';
+      if (s < 72 * H) return Math.round(s / H) + ' h';
+      const h = Math.round(s / H);
+      return Math.floor(h / 24) + ' d ' + (h % 24) + ' h';
+    };
+    function answer(zone, isUsed) {
+      if (zone === 0 && isUsed) return ['regby_code_already_redeemed', 'Someone else redeemed it first. This customer is turned away, and the merchant is warned to confirm with the customer and start over with a new code.', '#e04b47'];
+      if (zone === 0) return ['regby_content', 'The customer gets the text, and the merchant is told who took it.'];
+      if (zone === 1) return ['regby_code_expired', 'Past its minute, used or not. The merchant has to generate a new code.'];
+      if (zone === 2) return ['regby_code_locked', 'Still on the broker’s books, so the number can’t be handed out to anyone else yet.'];
+      return ['regby_code_not_found', 'Older than 72 hours, so the broker has forgotten it. The same eight digits may now be issued again.'];
+    }
+    function update() {
+      const p = Number(range.value);
+      const age = ageFromSlider(p);
+      const zone = age < 60 ? 0 : age < H ? 1 : age < 72 * H ? 2 : 3;
+      const text = fmt(age);
+      q('[data-life-age]').textContent = text;
+      range.setAttribute('aria-valuetext', text);
+      q('[data-life-marker]').style.left = (p / 10) + '%';
+      zones.forEach((z, i) => z.classList.toggle('is-active', i === zone));
+      legend.forEach((l, i) => l.classList.toggle('is-active', i === zone));
+      used.disabled = zone !== 0;
+      usedLabel.classList.toggle('is-disabled', zone !== 0);
+      const [intent, txt, dot] = answer(zone, used.checked);
+      q('[data-life-intent]').textContent = intent;
+      q('[data-life-text]').textContent = txt;
+      q('[data-life-dot]').style.background = dot || COLORS[zone];
+    }
+    range.addEventListener('input', update);
+    used.addEventListener('change', update);
+    update();
+  }
+
+  initMenu();
+  initVideo();
+  initStatement();
+  initWalkthrough();
+  initDemo();
+  initLifecycle();
+})();

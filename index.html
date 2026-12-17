@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReGBY — Nostr pairing made simple</title>
+<meta name="description" content="One 8-digit code instead of a long payment link. It works once, for a minute, and the other side gets your text exactly as written. A free, open-source protocol on Nostr.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://regby.org/">
+<meta property="og:title" content="ReGBY — Nostr pairing made simple">
+<meta property="og:description" content="One 8-digit code instead of a long payment link. A protocol, not a platform.">
+<meta property="og:image" content="https://regby.org/assets/regby-explainer-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ Header ============ -->
+<header class="site-header" data-header>
+  <div class="color-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="nav-logo" href="#top" aria-label="ReGBY home"><img src="assets/regby-logo.svg" alt="ReGBY" width="151" height="34"></a>
+    <div class="nav-right">
+      <a class="nav-link hide-mobile" href="#how">How it works</a>
+      <a class="nav-link hide-mobile" href="https://github.com/ZenTenApp/regby-web">GitHub</a>
+      <a class="pill pill--outline" href="https://github.com/ZenTenApp/regby-sdk">SDK</a>
+      <a class="pill pill--dark hide-mobile" href="https://web.regby.org">Launch app</a>
+      <button type="button" class="menu-btn show-mobile" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu" data-menu-btn>
+        <svg class="icon-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <svg class="icon-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <a href="#how">How it works</a>
+    <a href="https://github.com/ZenTenApp/regby-web">GitHub</a>
+    <a href="#faq">Questions</a>
+    <a class="pill pill--dark pill--block" href="https://web.regby.org">Launch app</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section id="top" class="hero wrap">
+  <h1 class="hero-title">Nostr pairing made simple.</h1>
+  <p class="hero-lede">One 8-digit code instead of a long payment link. It works once, for a minute, and the other side gets your text exactly as written.</p>
+</section>
+
+<!-- Explainer video, framed by the four pieces of the logomark -->
+<section class="video-wrap wrap" aria-label="Explainer video">
+  <div class="video-frame">
+    <svg class="corner corner--tl" aria-hidden="true" viewBox="0 0 77.75 83.742"><polygon fill="#e0424a" points="29.663 83.742 0 83.742 0 0 77.75 0 77.75 29.661 29.663 29.661 29.663 83.742"/></svg>
+    <svg class="corner corner--tr" aria-hidden="true" viewBox="118.27 0 77.751 89.57"><path fill="#e8b43e" d="M196.021,89.57 L196.021,68.187 C196.021,30.588,165.432,0,127.833,0 h-9.563 v29.661 h9.563 c21.243,0,38.525,17.283,38.525,38.526 L166.372,89.57 Z"/></svg>
+    <svg class="corner corner--bl" aria-hidden="true" viewBox="0 0 77.75 83.742"><polygon fill="#3166ac" points="0 0 29.663 0 29.663 54.081 77.75 54.081 77.75 83.742 0 83.742"/></svg>
+    <svg class="corner corner--br" aria-hidden="true" viewBox="0 0 77.75 83.742"><polygon fill="#2fa161" points="48.087 0 77.75 0 77.75 83.742 0 83.742 0 54.081 48.087 54.081"/></svg>
+    <video class="video" data-video src="assets/regby-explainer.mp4" poster="assets/regby-explainer-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="ReGBY explainer video, 60 seconds"></video>
+  </div>
+</section>
+
+<!-- ============ Statement ============ -->
+<section class="stmt wrap" aria-labelledby="stmt-h" data-stmt>
+  <div class="stmt-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <h2 id="stmt-h" class="stmt-title">A <span class="swoosh-word">protocol<svg class="swoosh" aria-hidden="true" viewBox="0 0 330 26" preserveAspectRatio="none"><defs><mask id="swoosh-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="350" height="46"><path class="swoosh-reveal" d="M0 17 C 100 13, 230 9, 334 8" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></mask></defs><g mask="url(#swoosh-mask)"><path d="M6 9.5 C 60 8.4, 120 7, 170 6 S 280 4.2, 318 3.8 C 325 3.7, 329.5 6.5, 328.5 9.5 C 327.8 12, 324 13.2, 318 13 C 262 12.6, 204 14.2, 160 15.4 S 62 19.6, 11 22.6 C 4 23, 1 19.5, 1.5 15.8 C 2 12, 3.4 9.6, 6 9.5 Z" fill="#2ca05e"/></g></svg></span>, not a platform.</h2>
+  <p class="stmt-lede">No accounts, no lock-in.<br>Just a few open Nostr messages any app can use, and a broker anyone can run.</p>
+</section>
+
+<!-- ============ How it works ============ -->
+<section id="how" class="how" aria-labelledby="how-h">
+  <div class="wrap how-inner">
+    <h2 id="how-h" class="section-title">How it works</h2>
+
+    <ol class="tiles">
+      <li class="tile">
+        <span class="num" aria-hidden="true"><span class="num-box">01</span><span class="bar bar--red"></span></span>
+        <span class="tile-text"><span class="tile-title">Enter the text</span><span class="tile-body">The merchant pastes a payment link, an address or a note, up to 1,000 characters.</span></span>
+      </li>
+      <li class="tile">
+        <span class="num" aria-hidden="true"><span class="num-box">02</span><span class="bar bar--green"></span></span>
+        <span class="tile-text"><span class="tile-title">Get a code</span><span class="tile-body">The ReGBY broker sends back eight digits in four coloured pairs, good for 60 seconds.</span></span>
+      </li>
+      <li class="tile">
+        <span class="num" aria-hidden="true"><span class="num-box">03</span><span class="bar bar--blue"></span></span>
+        <span class="tile-text"><span class="tile-title">Share it</span><span class="tile-body">Say it, show it or send it. The colours help the customer keep their place.</span></span>
+      </li>
+      <li class="tile">
+        <span class="num" aria-hidden="true"><span class="num-box">04</span><span class="bar bar--yellow"></span></span>
+        <span class="tile-text"><span class="tile-title">Redeem</span><span class="tile-body">The customer types the code and gets the text. Then the code is gone for good.</span></span>
+      </li>
+    </ol>
+
+    <!-- Step-by-step walkthrough -->
+    <div class="block">
+      <div class="block-head">
+        <h3 class="block-title">Follow one exchange, step by step</h3>
+        <p class="block-lede">The real app screens, and every message that travels between them. Press Play, or pick a step.</p>
+      </div>
+      <div class="wt" data-walkthrough>
+        <ol class="wt-steps" aria-label="Steps" data-wt-steps></ol>
+        <div class="wt-stage card">
+          <figure class="wt-phone wt-phone--m">
+            <div class="device"><img data-wt-m src="assets/screens/merchant-compose.webp" alt="Merchant’s screen: writing the text to share" width="800" height="1528"></div>
+            <figcaption>Merchant's phone</figcaption>
+          </figure>
+          <div class="wt-panel">
+            <p class="wt-kicker" data-wt-kicker>Start here</p>
+            <h4 class="wt-title" data-wt-title>Three parties, one short code</h4>
+            <div class="wt-route" data-wt-route hidden>
+              <span class="who" data-wt-from></span>
+              <svg role="img" aria-label="to" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span class="who" data-wt-to></span>
+              <span class="wt-msg" data-wt-label></span>
+            </div>
+            <p class="wt-body" data-wt-body>A merchant has some text to hand over, usually a payment request. A customer needs it. Instead of scanning a QR code, the customer types eight digits, and a broker swaps them for the text.</p>
+            <ul class="wt-legend" data-wt-legend>
+              <li><span class="who"><span class="who-icon who-icon--merchant" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 7h20 M4 7l2-5h12l2 5 M4 11v9h16v-9 M9 20v-5h6v5"/></svg></span>Merchant</span>has the text to share</li>
+              <li><span class="who"><span class="who-icon who-icon--broker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3h16v8H4Z M4 13h16v8H4Z M7 7h.01 M7 17h.01"/></svg></span>Broker</span>a Nostr service that swaps code for text</li>
+              <li><span class="who"><span class="who-icon who-icon--customer" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z M20 21a8 8 0 0 0-16 0"/></svg></span>Customer</span>types the code, gets the text</li>
+            </ul>
+            <div class="code-row code-row--sm" role="img" aria-label="Code 65 33 47 92" data-wt-handoff hidden>
+              <span class="pair"><span class="digit-box">65</span><span class="bar bar--red"></span></span>
+              <span class="pair"><span class="digit-box">33</span><span class="bar bar--green"></span></span>
+              <span class="pair"><span class="digit-box">47</span><span class="bar bar--blue"></span></span>
+              <span class="pair"><span class="digit-box">92</span><span class="bar bar--yellow"></span></span>
+            </div>
+            <div class="wt-inside" data-wt-inside hidden>
+              <button type="button" class="wt-inside-toggle" aria-expanded="false" aria-controls="wt-inside-body" data-wt-toggle>Look inside this message<svg class="plus" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+              <div class="wt-inside-body" id="wt-inside-body" hidden data-wt-inside-body>
+                <div class="tag-panel"><p class="tag-panel-title">Outside the wrap: all a relay sees</p><dl data-wt-outside></dl></div>
+                <div class="tag-panel"><p class="tag-panel-title" data-wt-sealed>Sealed inside</p><dl data-wt-in></dl></div>
+                <p class="wt-note" data-wt-note hidden></p>
+              </div>
+            </div>
+            <div class="wt-controls">
+              <button type="button" class="round-btn" aria-label="Previous step" data-wt-prev><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" class="round-btn" aria-label="Next step" data-wt-next><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+              <button type="button" class="pill pill--dark wt-play" data-wt-play><svg class="icon-play" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg><svg class="icon-pause" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6z M14 4h4v16h-4z"/></svg><span data-wt-play-label>Play</span></button>
+              <span class="wt-count" role="status" data-wt-count>1 of 8</span>
+            </div>
+          </div>
+          <figure class="wt-phone wt-phone--c">
+            <div class="device"><img data-wt-c src="assets/screens/customer-empty.webp" alt="Customer’s screen: empty code boxes" width="800" height="1528"></div>
+            <figcaption>Customer's phone</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live demo -->
+    <div id="demo" class="block block--center">
+      <div class="block-head">
+        <h3 class="block-title block-title--lg">Try it now.</h3>
+        <p class="block-lede">Enter the merchant's code as the customer, or press Paste&nbsp;code.</p>
+      </div>
+      <div class="demo" data-demo>
+        <section class="app-card" aria-label="Merchant screen">
+          <header class="app-head">
+            <span class="app-role"><span class="role-dot role-dot--merchant" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span>Merchant</span>
+            <span class="app-tag">Payment requested</span>
+          </header>
+          <div class="qr"><img src="assets/demo-qr.png" alt="QR code holding the merchant's payment link" width="168" height="168"></div>
+          <div class="divider"><span>or share ReGBY Code</span></div>
+          <div class="m-status">
+            <p class="m-redeemed" role="status" data-m-redeemed hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Redeemed by npub1…9x7a</p>
+            <p class="m-expired" data-m-expired hidden>Code expired. <button type="button" class="link-btn" data-new-code>Request new code.</button></p>
+            <div class="m-live" data-m-live>
+              <button type="button" class="icon-btn" aria-label="Generate a new code" data-new-code><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+              <span class="timer" role="timer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-timer>Expires in 1:00</span></span>
+              <button type="button" class="icon-btn" aria-label="Copy code" data-copy-code><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+            </div>
+          </div>
+          <div class="code-row" role="group" aria-label="ReGBY code" data-pairs>
+            <span class="pair"><span class="digit-box" data-digit></span><span class="bar bar--red"></span></span>
+            <span class="pair"><span class="digit-box" data-digit></span><span class="bar bar--green"></span></span>
+            <span class="pair"><span class="digit-box" data-digit></span><span class="bar bar--blue"></span></span>
+            <span class="pair"><span class="digit-box" data-digit></span><span class="bar bar--yellow"></span></span>
+          </div>
+        </section>
+
+        <section class="app-card" aria-label="Customer screen">
+          <header class="app-head">
+            <span class="app-role"><span class="role-dot role-dot--customer" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>Customer</span>
+            <span class="app-tag">Enter ReGBY code</span>
+          </header>
+          <div class="c-panel" aria-live="polite">
+            <div class="c-idle" data-c-idle>The merchant's text shows here.</div>
+            <div class="c-busy" role="status" data-c-busy hidden><svg class="spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>Redeeming…</div>
+            <div class="c-fail" role="alert" data-c-fail hidden>
+              <span class="c-fail-title"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span data-fail-title>Code not found</span></span>
+              <span>Request and enter new code.</span>
+            </div>
+            <div class="c-content" data-c-content hidden>
+              <div class="c-from">From: npub1…4k2q<button type="button" class="icon-btn icon-btn--sm" aria-label="Copy merchant npub" data-copy-npub><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div>
+              <p class="c-text" data-c-text></p>
+              <div class="c-actions"><button type="button" class="btn-teal btn-block" data-copy-text><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-copy-label>Copy Content</span></button></div>
+            </div>
+          </div>
+          <div class="code-row" role="group" aria-label="Enter the 8-digit code" data-inputs>
+            <span class="pair"><input class="digit-box" data-input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="2" placeholder=" " aria-label="Code digits 1 to 2"><span class="bar bar--red"></span></span>
+            <span class="pair"><input class="digit-box" data-input type="text" inputmode="numeric" maxlength="2" placeholder=" " aria-label="Code digits 3 to 4"><span class="bar bar--green"></span></span>
+            <span class="pair"><input class="digit-box" data-input type="text" inputmode="numeric" maxlength="2" placeholder=" " aria-label="Code digits 5 to 6"><span class="bar bar--blue"></span></span>
+            <span class="pair"><input class="digit-box" data-input type="text" inputmode="numeric" maxlength="2" placeholder=" " aria-label="Code digits 7 to 8"><span class="bar bar--yellow"></span></span>
+          </div>
+          <div class="code-row" role="group" aria-label="Redeemed code" data-shown hidden>
+            <span class="pair"><span class="digit-box" data-shown-digit></span><span class="bar bar--red"></span></span>
+            <span class="pair"><span class="digit-box" data-shown-digit></span><span class="bar bar--green"></span></span>
+            <span class="pair"><span class="digit-box" data-shown-digit></span><span class="bar bar--blue"></span></span>
+            <span class="pair"><span class="digit-box" data-shown-digit></span><span class="bar bar--yellow"></span></span>
+          </div>
+          <button type="button" class="btn-teal" data-paste><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste code</button>
+          <button type="button" class="btn-outline" data-clear hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Clear</button>
+        </section>
+      </div>
+    </div>
+
+    <!-- Code lifecycle -->
+    <div class="block block--center block--narrow">
+      <div class="block-head">
+        <h3 class="block-title">What happens to a code over time</h3>
+        <p class="block-lede">Drag the slider to see how the broker answers a customer who types the code at that age. The same number isn't handed out again for 72 hours.</p>
+      </div>
+      <div class="life card" data-lifecycle>
+        <div class="life-top">
+          <label for="code-age">Code age</label>
+          <output for="code-age" class="life-age" data-life-age>20 s</output>
+        </div>
+        <div class="life-track">
+          <input id="code-age" type="range" min="0" max="1000" step="1" value="83" aria-valuetext="20 s" data-life-range>
+          <div class="life-bar" aria-hidden="true">
+            <div class="life-zones"><span class="z z--live" data-zone></span><span class="z z--expired" data-zone></span><span class="z z--locked" data-zone></span><span class="z z--reissue" data-zone></span></div>
+            <span class="life-marker" data-life-marker></span>
+          </div>
+        </div>
+        <ul class="life-legend" aria-label="Stages of a code">
+          <li data-legend><span class="dot dot--green" aria-hidden="true"></span>Live<span class="when">first minute</span></li>
+          <li data-legend><span class="dot dot--yellow" aria-hidden="true"></span>Expired<span class="when">up to 1 h</span></li>
+          <li data-legend><span class="dot dot--red" aria-hidden="true"></span>Locked<span class="when">up to 72 h</span></li>
+          <li data-legend><span class="dot dot--blue" aria-hidden="true"></span>Reissuable<span class="when">after 72 h</span></li>
+        </ul>
+        <label class="life-used" data-life-used-label><input type="checkbox" role="switch" data-life-used> Someone already redeemed it</label>
+        <div class="life-answer" aria-live="polite">
+          <p class="life-answer-kicker">The broker answers</p>
+          <p class="life-intent"><span class="dot" aria-hidden="true" data-life-dot></span><span data-life-intent>regby_content</span></p>
+          <p class="life-text" data-life-text>The customer gets the text, and the merchant is told who took it.</p>
+        </div>
+        <p class="fine">Not to scale: the first minute gets as much room as the next 59.</p>
+      </div>
+    </div>
+
+    <div class="demo-cta">
+      <p>That's the whole flow. Now try it for real on two devices.</p>
+      <a class="pill pill--dark pill--lg" href="https://web.regby.org">Launch app <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Open source ============ -->
+<section id="library" class="oss wrap" aria-labelledby="oss-h">
+  <h2 id="oss-h" class="oss-title">Free.<br>Open source.<br><span class="hl-yellow">MIT licensed.</span></h2>
+  <div class="oss-side">
+    <p class="oss-lede">ReGBY is a free, open-source protocol on top of Nostr. Read the spec, run your own broker, or build it into your app.</p>
+    <div class="link-list">
+      <a href="https://github.com/ZenTenApp/regby-sdk"><span><strong>regby-sdk</strong><small>The SDK on GitHub: build ReGBY into your app</small></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a href="https://github.com/ZenTenApp/regby-web"><span><strong>regby-web</strong><small>The web app on GitHub</small></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a href="https://github.com/ZenTenApp/regby-middleware"><span><strong>regby-middleware</strong><small>The broker on GitHub</small></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a href="https://github.com/ZenTenApp/regby-middleware/blob/main/docs/spec.md"><span><strong>Protocol spec</strong><small>How codes, tags and limits work</small></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Call to action ============ -->
+<section class="cta" aria-labelledby="cta-h">
+  <div class="color-strip color-strip--thick" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap cta-inner">
+    <div>
+      <h2 id="cta-h" class="cta-title">Try it yourself.</h2>
+      <p class="cta-lede">Open the app on two devices, one as the merchant and one as the customer. No sign-up needed.</p>
+    </div>
+    <a class="pill pill--light pill--xl" href="https://web.regby.org">Launch app <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ Questions ============ -->
+<section id="faq" class="faq wrap" aria-labelledby="faq-h">
+  <div class="faq-head">
+    <h2 id="faq-h" class="faq-title">Questions</h2>
+    <p>Something else? <a class="text-link" href="https://github.com/ZenTenApp/regby-web/issues">Open an issue on GitHub</a>.</p>
+  </div>
+  <div class="faq-list">
+    <details><summary>Do I need an account?<svg class="plus" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary><p>No. Log in with a throwaway key for the tab, a NIP-07 signer extension, or a passphrase-protected SSH key.</p></details>
+    <details><summary>What can I send?<svg class="plus" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary><p>Any text up to 1,000 characters: a Bitcoin, Lightning or Ethereum payment link, an address, a note. Or nothing at all, just to pair two npubs.</p></details>
+    <details><summary>What if someone else types my code?<svg class="plus" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary><p>A code works once. If a second person enters it within the minute, they get an error and the merchant is warned to confirm with the customer.</p></details>
+    <details><summary>How private is it?<svg class="plus" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></summary><p>Messages travel as NIP-17 gift wraps on private relays. Each one can be read only by the party it's addressed to.</p></details>
+  </div>
+</section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/regby-logo.svg" alt="ReGBY" width="124" height="28">
+        <p>Made by ZenTen. Released under the MIT License: use it, change it and ship it, as long as the copyright notice stays.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="https://github.com/ZenTenApp/regby-web">GitHub</a>
+        <a href="#faq">Questions</a>
+        <a href="https://web.regby.org">web.regby.org</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 ZenTen · MIT License</span><span>regby.org</span></div>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
