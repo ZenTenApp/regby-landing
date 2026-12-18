@@ -98,7 +98,7 @@
         kicker: 'Event 1 · through the broker', title: 'The merchant asks for a code',
         body: 'The merchant’s app seals the text so only the broker can open it, wraps it again (NIP-17) and sends it as a Nostr direct message.',
         outside: out('Broker', 'regby-web'), inside: [row('p', 'To', 'Broker'), row('i', 'Intent', 'request_regby_code'), row('content', 'Text', TEXT)],
-        note: 'The web app takes up to 1,000 characters, so the largest reply still fits the relays once encrypted. Older NIP-04 clients still work; their labels sit on the outside.',
+        note: 'The web app takes up to about 1,000 characters, so the largest reply still fits the relays once encrypted. Older NIP-04 clients still work; their labels sit on the outside.',
         screens: ['merchant-waiting', 'customer-empty'] },
       { short: 'Code comes back', badge: '2', from: 'broker', to: 'merchant', label: 'regby_code',
         kicker: 'Event 2 · through the broker', title: 'The broker sends back eight digits',
