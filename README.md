@@ -16,11 +16,15 @@ css/site.css               all styles (design tokens at the top, mobile rules af
 js/site.js                 menu, video, scroll reveal, walkthrough, live demo, code-lifecycle slider
 assets/regby-logo.svg      wordmark + logomark
 assets/favicon.svg         same favicon as regby-web
-assets/regby-explainer.mp4 60 s explainer video (~10 MB, H.264)
+assets/regby-explainer.mp4 56 s explainer video (~10 MB, H.264)
 assets/regby-explainer-poster.jpg  video poster, also used as the social preview image
 assets/demo-qr.png         QR shown in the live demo
 assets/screens/*.webp      real app screens used in the step-by-step walkthrough
 fonts/                     Inter and JetBrains Mono (woff2) + their SIL Open Font License files
+LICENSE                    MIT License
+TRADEMARKS.md              how the ReGBY name and logo may be used
+CNAME, .nojekyll           GitHub Pages settings (custom domain regby.org)
+.well-known/nostr.json     Nostr address regby@regby.org
 ```
 
 ## Deploy
@@ -32,9 +36,10 @@ All paths are relative, so it also works from a sub-folder.
 
 | Where | URL |
 |---|---|
-| "Launch app" buttons (header, under the demo, "Try it yourself" band) and footer | https://web.regby.org |
+| "Launch demo" buttons (header, under the demo, "Try it yourself" band) and footer | https://demo.regby.org |
 | SDK (header) and regby-sdk row | https://github.com/ZenTenApp/regby-sdk |
-| GitHub (header, footer) and regby-web row | https://github.com/ZenTenApp/regby-web |
+| GitHub (header and mobile menu) | https://github.com/ZenTenApp?q=regby&type=all&language=&sort= |
+| GitHub (footer) and regby-web row | https://github.com/ZenTenApp/regby-web |
 | regby-middleware row | https://github.com/ZenTenApp/regby-middleware |
 | Protocol spec row | https://github.com/ZenTenApp/regby-middleware/blob/main/docs/spec.md |
 | "Open an issue on GitHub" | https://github.com/ZenTenApp/regby-web/issues |
@@ -70,5 +75,12 @@ Type: Inter 400–700 for everything; JetBrains Mono for protocol names like `re
 - The ReGBY wordmark is an SVG, so no Conthrax font file is needed or included
   (Conthrax's desktop license doesn't cover web embedding).
 - No analytics, cookies or tracking are included.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+The ReGBY™ name and logo are trademarks of ZenTen and are not covered by the MIT License.
+See [TRADEMARKS.md](TRADEMARKS.md).
+The fonts in `fonts/` keep their own SIL Open Font License.
 
 © 2026 ZenTen · MIT License
