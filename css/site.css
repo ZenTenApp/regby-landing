@@ -291,6 +291,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .tag-panel dt { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--faint); }
 .tag-panel dt code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
 .tag-panel dd { margin: 0; font-size: 13.5px; text-align: right; overflow-wrap: anywhere; }
+/* npubs like npub1…9x7a: stop Inter turning the x between digits into a × sign */
+.tag-panel dd, .m-redeemed, .c-from, .wt-body { font-feature-settings: "calt" 0; }
 .wt-note { font-size: 13.5px; line-height: 1.55; color: var(--faint); }
 
 .wt-controls { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
@@ -316,13 +318,14 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* ---------- Live demo ---------- */
 .demo { width: 100%; max-width: 1040px; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px; }
-.app-card { flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+.app-card { flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 24px 36px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-card); }
 .app-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .app-role { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; }
 .role-dot { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
 .role-dot svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .role-dot--merchant { background: var(--merchant); }
 .role-dot--customer { background: var(--customer); }
+.role-dot svg.fill, .who-icon svg.fill { fill: #fff; stroke: none; }
 .app-tag { font-size: 12px; color: #6f7685; }
 .qr { padding: 10px; border-radius: 12px; background: #fff; }
 .qr img { width: 168px; height: 168px; image-rendering: pixelated; }
@@ -341,8 +344,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .code-row--sm { gap: 10px; }
 .pair { display: flex; flex-direction: column; align-items: center; gap: 9px; }
 .pair .bar { width: 100%; }
-.digit-box { display: grid; place-items: center; width: 60px; height: 64px; padding: 0; border: 1px solid var(--line-2); border-radius: 9px; background: #fff; color: var(--ink); font-family: var(--font); font-size: 34px; text-align: center; font-variant-numeric: tabular-nums; }
-.code-row--sm .digit-box { width: 52px; height: 56px; font-size: 28px; }
+.digit-box { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 1px solid var(--line-2); border-radius: 9px; background: #fff; color: var(--ink); font-family: var(--font); font-size: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+.code-row--sm .digit-box { width: 52px; height: 52px; font-size: 28px; }
 input.digit-box { display: block; text-align: center; line-height: normal; font-feature-settings: "calt" 0; }
 input.digit-box:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17, 19, 24, .12); }
 /* Empty pair: two short dashes drawn with CSS, like the app (Chrome won't centre a placeholder) */
@@ -365,6 +368,10 @@ input.digit-box:placeholder-shown:not(:focus) {
 
 .btn-teal, .btn-outline { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 184px; min-height: 44px; padding: 0 20px; border-radius: 9px; font-size: 15px; cursor: pointer; }
 .btn-teal { border: 0; background: var(--teal); color: #fff; font-weight: 600; }
+/* optical centring: the letters sit high in their line box and the icons have room inside their frame */
+.btn-teal, .btn-outline { padding-top: 2px; padding-bottom: 0; }
+.btn-teal svg, .btn-outline svg { margin-left: -2px; flex: none; }
+.btn-teal[data-copy-text] svg { margin-left: -1px; }
 .btn-teal:hover { background: #0a6666; }
 .btn-teal:disabled { opacity: .6; cursor: default; }
 .btn-outline { border: 1px solid var(--line-2); background: #fff; color: var(--muted); font-weight: 500; }
