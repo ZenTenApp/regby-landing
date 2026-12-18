@@ -1,4 +1,4 @@
-# regby.org — website
+# regby.org website
 
 A single responsive page (desktop and mobile in one file). Plain HTML, CSS and JavaScript:
 no framework, no build step, no dependencies, and no requests to other servers (fonts are self-hosted).
@@ -16,6 +16,7 @@ css/site.css               all styles (design tokens at the top, mobile rules af
 js/site.js                 menu, video, scroll reveal, walkthrough, live demo, code-lifecycle slider
 assets/regby-logo.svg      wordmark + logomark
 assets/favicon.svg         same favicon as regby-web
+assets/apple-touch-icon.png  iPhone and iPad home-screen icon (180 × 180)
 assets/regby-explainer.mp4 56 s explainer video (~10 MB, H.264)
 assets/regby-explainer-poster.jpg  video poster, also used as the social preview image
 assets/demo-qr.png         QR shown in the live demo
@@ -36,13 +37,15 @@ All paths are relative, so it also works from a sub-folder.
 
 | Where | URL |
 |---|---|
-| "Launch demo" buttons (header, under the demo, "Try it yourself" band) and footer | https://demo.regby.org |
+| "Launch Demo" buttons (header, under the demo, "Try it yourself" band) and footer | https://demo.regby.org |
 | SDK (header) and regby-sdk row | https://github.com/ZenTenApp/regby-sdk |
 | GitHub (header and mobile menu) | https://github.com/ZenTenApp?q=regby&type=all&language=&sort= |
 | GitHub (footer) and regby-web row | https://github.com/ZenTenApp/regby-web |
 | regby-middleware row | https://github.com/ZenTenApp/regby-middleware |
 | Protocol spec row | https://github.com/ZenTenApp/regby-middleware/blob/main/docs/spec.md |
 | "Open an issue on GitHub" | https://github.com/ZenTenApp/regby-web/issues |
+| The footer's "trademarks" link | https://github.com/ZenTenApp/regby-sdk/blob/main/TRADEMARKS.md |
+| The footer's "MIT License" link | https://github.com/ZenTenApp/regby-sdk/blob/main/LICENSE |
 
 ## Interactive parts (js/site.js)
 
@@ -55,7 +58,7 @@ All paths are relative, so it also works from a sub-folder.
 4. **Step-by-step walkthrough**: 8 steps (data in `STEPS`), Play/Pause, back/next, and
    "Look inside this message". Below 900 px the two phones sit side by side and the step pills scroll.
 5. **Live demo**: runs entirely in the page. It is not connected to the broker: codes are random, the
-   "Paste code" button pastes the merchant's code, and typing the same code twice shows the
+   "Paste" button pastes the merchant's code, and typing the same code twice shows the
    single-use error, just like the real app.
 6. **Code lifecycle slider**: shows the broker's answer at each code age (live, expired, locked, reissuable).
 
@@ -79,8 +82,8 @@ Type: Inter 400–700 for everything; JetBrains Mono for protocol names like `re
 ## License
 
 The code is released under the [MIT License](LICENSE).
-The ReGBY™ name and logo are trademarks of ZenTen and are not covered by the MIT License.
+The ReGBY™ name and logo are trademarks of ZenTenApp and are not covered by the MIT License.
 See [TRADEMARKS.md](TRADEMARKS.md).
 The fonts in `fonts/` keep their own SIL Open Font License.
 
-© 2026 ZenTen · MIT License
+© 2026 ZenTenApp · MIT License
