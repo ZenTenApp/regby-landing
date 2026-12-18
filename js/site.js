@@ -91,43 +91,43 @@
     const out = (to, from) => [row('p', 'To', to), row('expiration', 'Deleted after', '72 hours'), row('client', 'Sent from', from)];
 
     const STEPS = [
-      { short: 'Overview', badge: '·', kicker: 'Start here', title: 'Three parties, one short code',
+      { short: 'Overview', badge: '0', kicker: 'Start here', title: 'Three parties, one short code',
         body: 'A merchant has some text to hand over, usually a payment request. A customer needs it. Instead of scanning a QR code, the customer types eight digits, and a broker swaps them for the text.',
         screens: ['merchant-compose', 'customer-empty'] },
       { short: 'Ask for a code', badge: '1', from: 'merchant', to: 'broker', label: 'request_regby_code',
-        kicker: 'Event 1 · through the broker', title: 'The merchant asks for a code',
+        kicker: 'Nostr event · through the broker', title: 'The merchant asks for a code',
         body: 'The merchant’s app seals the text so only the broker can open it, wraps it again (NIP-17) and sends it as a Nostr direct message.',
         outside: out('Broker', 'regby-web'), inside: [row('p', 'To', 'Broker'), row('i', 'Intent', 'request_regby_code'), row('content', 'Text', TEXT)],
         note: 'The web app takes up to about 1,000 characters, so the largest reply still fits the relays once encrypted. Older NIP-04 clients still work; their labels sit on the outside.',
         screens: ['merchant-waiting', 'customer-empty'] },
       { short: 'Code comes back', badge: '2', from: 'broker', to: 'merchant', label: 'regby_code',
-        kicker: 'Event 2 · through the broker', title: 'The broker sends back eight digits',
+        kicker: 'Nostr event · through the broker', title: 'The broker sends back eight digits',
         body: 'The broker stores the text and replies with a fresh code. The code works once, within one minute of the merchant’s request.',
-        outside: out('Merchant', 'regby-middleware'), inside: [row('p', 'To', 'Merchant'), row('e', 'Answers', 'event 1'), row('i', 'Intent', 'regby_code'), row('regby_code', 'Code', CODE), row('content', 'Text', TEXT)],
+        outside: out('Merchant', 'regby-middleware'), inside: [row('p', 'To', 'Merchant'), row('e', 'Answers', 'step 1, the code request'), row('i', 'Intent', 'regby_code'), row('regby_code', 'Code', CODE), row('content', 'Text', TEXT)],
         note: 'The reply carries the text back; the code travels only in its tag. If no code is free, the broker answers regby_code_busy instead.',
         screens: ['merchant-code058', 'customer-empty'] },
-      { short: 'Show the code', badge: '↔', from: 'merchant', to: 'customer', label: '65 33 47 92 · shown, not sent',
+      { short: 'Show the code', badge: '3', from: 'merchant', to: 'customer', label: '65 33 47 92 · shown, not sent',
         kicker: 'Hand-off · no network', title: 'The code moves person to person',
         body: 'The merchant shows the four coloured pairs, or reads them out. The customer types them into boxes with the same colours. Nothing is sent over the internet here: this is the step a QR code does with a camera.',
         handoff: true, screens: ['merchant-code046', 'customer-typing'] },
-      { short: 'Redeem', badge: '3', from: 'customer', to: 'broker', label: 'request_regby_content',
-        kicker: 'Event 3 · through the broker', title: 'The customer redeems the code',
+      { short: 'Redeem', badge: '4', from: 'customer', to: 'broker', label: 'request_regby_content',
+        kicker: 'Nostr event · through the broker', title: 'The customer redeems the code',
         body: 'Typing the eighth digit redeems the code: there’s no submit button. The customer’s app sends the code to the broker, sealed and wrapped the same way.',
         outside: out('Broker', 'regby-web'), inside: [row('p', 'To', 'Broker'), row('i', 'Intent', 'request_regby_content'), row('regby_code', 'Code', CODE), row('content', 'Text', '(empty: the code travels in its tag)')],
         screens: ['merchant-code041', 'customer-redeeming'] },
-      { short: 'Text delivered', badge: '4', from: 'broker', to: 'customer', label: 'regby_content',
-        kicker: 'Event 4 · through the broker', title: 'The customer gets the text',
+      { short: 'Text delivered', badge: '5', from: 'broker', to: 'customer', label: 'regby_content',
+        kicker: 'Nostr event · through the broker', title: 'The customer gets the text',
         body: 'The broker uses the code up before it answers. The customer receives the merchant’s text exactly as sent, plus the merchant’s public key. The app shows it as plain text only, and checks it before anything is paid.',
-        outside: out('Customer', 'regby-middleware'), inside: [row('p', 'To', 'Customer'), row('e', 'Answers', 'event 3'), row('i', 'Intent', 'regby_content'), row('regby_code', 'Code', CODE), row('from', 'Merchant', NPUB_M), row('content', 'Text', TEXT)],
+        outside: out('Customer', 'regby-middleware'), inside: [row('p', 'To', 'Customer'), row('e', 'Answers', 'step 4, the redeem request'), row('i', 'Intent', 'regby_content'), row('regby_code', 'Code', CODE), row('from', 'Merchant', NPUB_M), row('content', 'Text', TEXT)],
         screens: ['merchant-code040', 'customer-content'] },
-      { short: 'Merchant told', badge: '5', from: 'broker', to: 'merchant', label: 'regby_content_delivered',
-        kicker: 'Event 5 · through the broker', title: 'The merchant learns who redeemed it',
+      { short: 'Merchant told', badge: '6', from: 'broker', to: 'merchant', label: 'regby_content_delivered',
+        kicker: 'Nostr event · through the broker', title: 'The merchant learns who redeemed it',
         body: 'The broker tells the merchant which customer took the code, and echoes the text so the app can check nothing changed. Both sides now know each other’s public key, and the broker’s job is done.',
-        outside: out('Merchant', 'regby-middleware'), inside: [row('p', 'To', 'Merchant'), row('e', 'Answers', 'event 1'), row('i', 'Intent', 'regby_content_delivered'), row('regby_code', 'Code', CODE), row('to', 'Customer', NPUB_C), row('content', 'Text', TEXT)],
+        outside: out('Merchant', 'regby-middleware'), inside: [row('p', 'To', 'Merchant'), row('e', 'Answers', 'step 1, the code request'), row('i', 'Intent', 'regby_content_delivered'), row('regby_code', 'Code', CODE), row('to', 'Customer', NPUB_C), row('content', 'Text', TEXT)],
         note: 'If anyone else types the code within its minute, they get regby_code_already_redeemed and the merchant gets a regby_conflict warning. The exchange then starts over with a new code.',
         screens: ['merchant-redeemed', 'customer-content'] },
-      { short: 'Talk directly', badge: '6', from: 'customer', to: 'merchant', label: 'payment confirmation · regby_code',
-        kicker: 'Event 6 · optional, direct', title: 'They message each other directly',
+      { short: 'Talk directly', badge: '7', from: 'customer', to: 'merchant', label: 'payment confirmation · regby_code',
+        kicker: 'Nostr event · optional, direct', title: 'They message each other directly',
         body: 'After paying, the customer’s wallet messages the merchant directly; the broker never sees it. The code inside lets the merchant match the message to this exchange, so it lands in the inbox instead of a requests folder.',
         outside: out('Merchant', 'the customer’s wallet'), inside: [row('p', 'To', 'Merchant'), row('regby_code', 'Code', CODE), row('content', 'Text', CONFIRM)],
         note: 'No intent tag: this message isn’t for the broker. It always travels as NIP-17. These last two screens are sketches in the app’s style; regby-web itself ends at step 5.',
@@ -188,7 +188,7 @@
       }
       el.prev.disabled = current === 0;
       el.next.disabled = current === LAST;
-      el.count.textContent = (current + 1) + ' of ' + STEPS.length;
+      el.count.textContent = current === 0 ? 'Overview' : 'Step ' + current + ' of ' + LAST;
       const playing = !!timer;
       el.play.classList.toggle('is-playing', playing);
       el.playLabel.textContent = playing ? 'Pause' : (current === LAST ? 'Replay' : 'Play');
