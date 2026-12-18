@@ -412,6 +412,7 @@ input.digit-box:placeholder-shown:not(:focus) {
 .link-list span { display: flex; flex-direction: column; gap: 4px; }
 .link-list strong { font-size: 22px; font-weight: 700; }
 .link-list small { font-size: 15px; color: var(--muted); }
+.link-list svg { flex: none; }
 .link-list a:hover small { color: var(--blue); }
 
 @media (max-width: 600px) {
